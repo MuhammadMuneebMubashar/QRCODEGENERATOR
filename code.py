@@ -27,13 +27,22 @@ class QRCodeGenerator:
 
         # Save the image to a file
         img.save(filename)
+
+    @staticmethod
+    def __isDataInvalid(data):
+         return data in {"", None}
+        
     
     @staticmethod
     def main():
-        data = input("Enter the url: ").strip()
+        data = input("Enter the data for the QR code or url : ").strip()
+        if (QRCodeGenerator.__isDataInvalid(data)):
+            print("Input cannot be empty")
+            return
         filename = QRCodeGenerator.__generate_file_name()
         QRCodeGenerator.__generate_qr_code(data, filename)
         print(f"QR code generated and saved as {os.path.abspath(filename)}")
+
 
 
 
